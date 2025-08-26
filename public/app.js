@@ -43,8 +43,16 @@ function createTodoItem(todo, index) {
   li.appendChild(checkbox);
   li.appendChild(label);
   li.appendChild(delBtn);
+  //✅ Listener para seleção do input o item (TF02)
+  li.addEventListener("click", (event) => {
+    // Garante que o clique sempre atinja o <li>, mesmo se clicar em span ou checkbox
+    const allItems = document.querySelectorAll(".todo-item");
+    allItems.forEach(item => item.classList.remove("selected"));
+    li.classList.add("selected");
+  });
   return li;
 }
+
 
 // Renderizar <ul> e seus <li>
 function renderList() {
@@ -73,6 +81,7 @@ addBtn.addEventListener("click", () => {
 input.addEventListener("keydown", (e) => {
   if (e.key === "Enter") addBtn.click();
 });
+
 
 // Render inicial
 renderList();

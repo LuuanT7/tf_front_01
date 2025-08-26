@@ -1,10 +1,20 @@
 /* Reset básico */
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji'; }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji';
+}
 
 body {
-  background: #0f172a; /* slate-900 */
-  color: #e2e8f0;      /* slate-200 */
+  background: #0f172a;
+  /* slate-900 */
+  color: #e2e8f0;
+  /* slate-200 */
   min-height: 100vh;
   display: grid;
   place-items: center;
@@ -14,11 +24,14 @@ body {
 .container {
   width: 100%;
   max-width: 680px;
-  background: #0b1220; /* darker card */
+  background: #0b1220;
+  /* darker card */
   border: 1px solid rgba(148, 163, 184, 0.15);
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  /* display: flex; */
+  /* flex-direction: column; */
 }
 
 h1 {
@@ -44,12 +57,14 @@ h1 {
 }
 
 #todo-input:focus {
-  border-color: #7dd3fc; /* sky-300 */
+  border-color: #7dd3fc;
+  /* sky-300 */
   box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.15);
 }
 
 #add-btn {
-  background: #22c55e; /* emerald-500 */
+  background: #22c55e;
+  /* emerald-500 */
   border: none;
   color: #062a19;
   font-weight: 700;
@@ -59,8 +74,13 @@ h1 {
   transition: transform .06s ease, filter .15s ease;
 }
 
-#add-btn:hover { filter: brightness(1.05); }
-#add-btn:active { transform: translateY(1px); }
+#add-btn:hover {
+  filter: brightness(1.05);
+}
+
+#add-btn:active {
+  transform: translateY(1px);
+}
 
 .todo-list {
   list-style: none;
@@ -81,6 +101,14 @@ h1 {
   padding: 12px;
 }
 
+/* ✅ NOVO ESTILO — .selected (Parte 3 do exercício TF02) */
+.todo-item.selected {
+  border-color: #7dd3fc;
+  /* borda azul clara */
+  background: #1e293b;
+  /* cor um pouco diferente pra destacar */
+}
+
 .todo-item.done .todo-text {
   text-decoration: line-through;
   opacity: .6;
@@ -89,7 +117,8 @@ h1 {
 .todo-check {
   width: 18px;
   height: 18px;
-  accent-color: #22c55e; /* checkbox verde em browsers que suportam */
+  accent-color: #22c55e;
+  /* checkbox verde em browsers que suportam */
   cursor: pointer;
 }
 
@@ -99,7 +128,8 @@ h1 {
 }
 
 .delete-btn {
-  background: #ef4444; /* red-500 */
+  background: #ef4444;
+  /* red-500 */
   color: #120707;
   border: none;
   padding: 8px 12px;
@@ -109,5 +139,40 @@ h1 {
   transition: transform .06s ease, filter .15s ease;
 }
 
-.delete-btn:hover { filter: brightness(1.05); }
-delete-btn:active { transform: translateY(1px); }
+.delete-btn:hover {
+  filter: brightness(1.05);
+}
+
+delete-btn:active {
+  transform: translateY(1px);
+}
+
+/* ✅ Criação da aside (TF02) */
+aside {
+  /* order: 2; */
+  /* coloca depois da .content */
+  align-self: flex-start;
+
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* ✅ Alteração da aside na responsividade (TF02) */
+@media (max-width: 768px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  aside {
+    order: 2;
+    /* coloca depois da .content */
+    align-self: flex-end;
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  .content {
+    order: 1;
+  }
+}
