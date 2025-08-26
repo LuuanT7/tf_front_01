@@ -1,0 +1,15 @@
+# TF - Frontend - Aula 01
+
+Atividade baseada na aula do dia 19/08/2025.
+
+## Instruções
+1. Clone este repositório.
+2. Abra o arquivo `./public/index.html` no navegador.
+3. A lista inicial já está renderizada.
+4. Você pode:
+   - Adicionar novas tarefas com o input + botão.
+   - Deletar qualquer tarefa com o botão ao lado dela.
+
+## Estrutura
+- `public/index.html`: Estrutura HTML base.
+- `public/app.js`: Lógica em JavaScript (render, adicionar, deletar).
